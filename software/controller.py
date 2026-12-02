@@ -10,7 +10,7 @@ serialInst = serial.Serial()
 
 
 serialInst.baudrate = 9600
-serialInst.port = "COM3" 
+serialInst.port = "COM5" 
 serialInst.open()
 
 send_interval = 0.05
@@ -22,6 +22,8 @@ control_thresholds = [
     [lambda: joystick.get_axis(1) < -0.5, b"-3\n", 0],
     [lambda: joystick.get_button(10) and not joystick.get_button(9), b"-1\n", 0],
     [lambda: joystick.get_button(9) and not joystick.get_button(10), b"1\n", 0],
+    [lambda: joystick.get_button(13) and not joystick.get_button(14), b"-4\n", 0],
+    [lambda: joystick.get_button(14) and not joystick.get_button(13), b"4\n", 0],
     ]
 def check_time(control_item, current_time):
   condition, command, last_time = control_item
